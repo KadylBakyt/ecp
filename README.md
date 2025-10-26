@@ -2,6 +2,9 @@
 
 Демонстрационное веб-приложение для работы с электронно-цифровой подписью (ЭЦП) через NCALayer.
 
+<img width="1236" height="788" alt="image" src="https://github.com/user-attachments/assets/bc8faf5a-d296-4a3e-838d-3d8828ce3751" />
+<img width="1046" height="920" alt="image" src="https://github.com/user-attachments/assets/b5778d21-cf25-4a9c-ae15-912ad827f8a9" />
+
 ## 📋 Описание
 
 Это веб-приложение предоставляет интерфейс для работы с электронно-цифровой подписью в Казахстане через NCALayer. Приложение позволяет:
