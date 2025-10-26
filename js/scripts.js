@@ -184,11 +184,13 @@ function updateConnectionStatus(connected) {
         connectionStatus.className = 'alert alert-success';
         [loadCertificatesBtn, certificateSelect, cmsSignBtn, xmlSignBtn].forEach(el => el.disabled = false);
         connectBtn.disabled = true;
+        document.querySelector('.operation-block').style.display = 'block';
     } else {
         connectionStatus.innerHTML = 'Нет подключения к NCALayer. Пожалуйста, убедитесь, что NCALayer запущен.';
         connectionStatus.className = 'alert alert-danger';
         [loadCertificatesBtn, certificateSelect, cmsSignBtn, xmlSignBtn].forEach(el => el.disabled = true);
         connectBtn.disabled = false;
+        document.querySelector('.operation-block').style.display = 'none';
     }
 }
 

@@ -31,225 +31,227 @@
               </div>
           </div>
   
-          <!-- Certificate Selection -->
-          <div class="row mb-4">
-              <div class="col-12">
-                  <div class="card">
-                      <div class="card-header">
-                          <h5 class="mb-0">
-                              Выбор сертификата
-                          </h5>
-                      </div>
-                      <div class="card-body">
-                          <div class="row">
-                              <div class="col-md-6">
-                                  <button id="loadCertificatesBtn" class="btn btn-info mb-3" disabled>
-                                      Выбрать файл сертификата
-                                  </button>
-                                  <select id="certificateSelect" class="form-select" disabled>
-                                      <option value="">Сначала выберите файл сертификата...</option>
-                                  </select>
-                              </div>
-                              <div class="col-md-6">
-                                  <div id="certificateInfo" class="certificate-info"></div>
-                              </div>
-                          </div>
-                      </div>
-                  </div>
-              </div>
-          </div>
-  
-          <!-- Tabs -->
-          <div class="nav nav-tabs mb-4" id="operationTabs" role="tablist">
-              <button class="nav-link active" id="cms-sign-tab" data-bs-toggle="tab" data-bs-target="#cms-sign" type="button" role="tab">
-                  CMS Подпись
-              </button>
-              <button class="nav-link" id="xml-sign-tab" data-bs-toggle="tab" data-bs-target="#xml-sign" type="button" role="tab">
-                  XML Подпись
-              </button>
-              <button class="nav-link" id="verify-tab" data-bs-toggle="tab" data-bs-target="#verify" type="button" role="tab">
-                  Верификация
-              </button>
-        <button class="nav-link" id="verify-doc-tab" data-bs-toggle="tab" data-bs-target="#verify-doc" type="button" role="tab">Проверка документа</button>
-          </div>
-  
-          <div class="tab-content" id="operationTabsContent">
-              <!-- CMS Signing Tab -->
-              <div class="tab-pane active" id="cms-sign" role="tabpanel">
-                  <div class="card">
-                      <div class="card-header">
-                          <h5 class="mb-0">CMS Подписание</h5>
-                      </div>
-                      <div class="card-body">
-                          <div class="row">
-                              <div class="col-md-6">
-                                  <div class="mb-3">
-                                      <label for="cmsFileInput" class="form-label">Файл для подписи (опционально):</label>
-                                      <input type="file" id="cmsFileInput" class="form-control cms-file-input">
-                                  </div>
-                              </div>
-                              <div class="col-md-6">
-                                  <div class="mb-3">
-                                      <label for="cmsDataInput" class="form-label">Данные для подписи:</label>
-                                      <textarea id="cmsDataInput" class="form-control" rows="5" placeholder="Введите данные для подписи..."></textarea>
-                                  </div>
-                                  <div class="mb-3">
-                                      <div class="form-check">
-                                          <input class="form-check-input" type="checkbox" id="cmsDetachedSignature">
-                                          <label class="form-check-label" for="cmsDetachedSignature">
-                                              Отсоединенная подпись
-                                          </label>
-                                      </div>
-                                  </div>
-                                  <button id="cmsSignBtn" class="btn btn-success" disabled>
-                                      Подписать CMS
-                                  </button>
-                              </div>
-                              <div class="col-md-6">
-                                  <div class="mb-3">
-                                      <label for="cmsSignatureOutput" class="form-label">Результат подписи:</label>
-                                      <textarea id="cmsSignatureOutput" class="form-control" rows="8" readonly></textarea>
-                                  </div>
-                                  <button id="copyCmsSignature" class="btn btn-outline-secondary btn-sm">
-                                      Копировать
-                                  </button>
-                                  <button id="saveCmsSignature"  class="btn btn-outline-primary btn-sm">
-                                      Сохранить
-                                  </button>
-                              </div>
-                          </div>
-                      </div>
-                  </div>
-              </div>
-  
-              <!-- XML Signing Tab -->
-              <div class="tab-pane" id="xml-sign" role="tabpanel">
-                  <div class="card">
-                      <div class="card-header">
-                          <h5 class="mb-0">XML Подписание</h5>
-                      </div>
-                      <div class="card-body">
-                          <div class="row">
-                              <div class="col-md-6">
-                                  <div class="mb-3">
-                                      <label for="xmlDataInput" class="form-label">XML документ:</label>
-                                      <textarea id="xmlDataInput" class="form-control" rows="8" placeholder="Введите XML документ...">&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;note&gt;&lt;message&gt; Данные для подписи &lt;/message&gt;&lt;/note&gt;</textarea>
-                                  </div>
-                                  <div class="mb-3">
-                                      <label for="xmlElementId" class="form-label">ID элемента для подписи (опционально):</label>
-                                      <input type="text" id="xmlElementId" class="form-control" placeholder="Например: document-id">
-                                  </div>
-                                  <button id="xmlSignBtn" class="btn btn-success" disabled>
-                                      Подписать XML
-                                  </button>
-                              </div>
-                              <div class="col-md-6">
-                                  <div class="mb-3">
-                                      <label for="xmlSignatureOutput" class="form-label">Подписанный XML:</label>
-                                      <textarea id="xmlSignatureOutput" class="form-control" rows="10" readonly></textarea>
-                                  </div>
-                                  <button id="copyXmlSignature" class="btn btn-outline-secondary btn-sm" disabled>
-                                      Копировать
-                                  </button>
-                                  <button id="saveXmlSignature" class="btn btn-outline-primary btn-sm" disabled>
-                                      Сохранить
-                                  </button>
-                              </div>
-                          </div>
-                      </div>
-                  </div>
-              </div>
-  
-              <!-- Verification Tab -->
-              <div class="tab-pane" id="verify" role="tabpanel">
-                  <div class="card">
-                      <div class="card-header">
-                          <h5 class="mb-0">Верификация подписи</h5>
-                      </div>
-                      <div class="card-body">
-                          <div class="row">
-                              <div class="col-md-6">
-                                  <div class="mb-3">
-                                      <label class="form-label">Тип подписи:</label>
-                                      <div>
-                                          <div class="form-check form-check-inline">
-                                              <input class="form-check-input" type="radio" name="verifyType" id="verifyCms" value="cms" checked>
-                                              <label class="form-check-label" for="verifyCms">CMS</label>
-                                          </div>
-                                          <div class="form-check form-check-inline">
-                                              <input class="form-check-input" type="radio" name="verifyType" id="verifyXml" value="xml">
-                                              <label class="form-check-label" for="verifyXml">XML</label>
-                                          </div>
-                                      </div>
-                                  </div>
-                                  <div class="mb-3">
-                                      <label for="verifySignatureInput" class="form-label">Подпись для верификации:</label>
-                                      <textarea id="verifySignatureInput" class="form-control" rows="6" placeholder="Вставьте подпись для верификации..."></textarea>
-                                  </div>
-                                  <div class="mb-3" id="verifyOriginalDataDiv">
-                                      <label for="verifyOriginalData" class="form-label">Оригинальные данные (для отсоединенной подписи):</label>
-                                      <textarea id="verifyOriginalData" class="form-control" rows="3" placeholder="Вставьте оригинальные данные..."></textarea>
-                                  </div>
-                                  <button id="verifyBtn" class="btn btn-warning">
-                                      Верифицировать
-                                  </button>
-                              </div>
-                          
-                              <div class="col-md-6">
-                                  <div class="mb-3">
-                                      <label class="form-label">Результат верификации:</label>
-                                      <div id="verificationResult" class="verification-result"></div>
-                                  </div>
-                              </div>
-                          </div>
-                      </div>
-                  </div>
-              </div>
+          <div class="operation-block" style="display: none;">
+            <!-- Certificate Selection -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                Выбор сертификата
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <button id="loadCertificatesBtn" class="btn btn-info mb-3" disabled>
+                                        Выбрать файл сертификата
+                                    </button>
+                                    <select id="certificateSelect" class="form-select" disabled>
+                                        <option value="">Сначала выберите файл сертификата...</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <div id="certificateInfo" class="certificate-info"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    
+            <!-- Tabs -->
+            <div class="nav nav-tabs mb-4" id="operationTabs" role="tablist">
+                <button class="nav-link active" id="cms-sign-tab" data-bs-toggle="tab" data-bs-target="#cms-sign" type="button" role="tab">
+                    CMS Подпись
+                </button>
+                <button class="nav-link" id="xml-sign-tab" data-bs-toggle="tab" data-bs-target="#xml-sign" type="button" role="tab">
+                    XML Подпись
+                </button>
+                <button class="nav-link" id="verify-tab" data-bs-toggle="tab" data-bs-target="#verify" type="button" role="tab">
+                    Верификация
+                </button>
+          <button class="nav-link" id="verify-doc-tab" data-bs-toggle="tab" data-bs-target="#verify-doc" type="button" role="tab">Проверка документа</button>
+            </div>
+    
+            <div class="tab-content" id="operationTabsContent">
+                <!-- CMS Signing Tab -->
+                <div class="tab-pane active" id="cms-sign" role="tabpanel">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">CMS Подписание</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="cmsFileInput" class="form-label">Файл для подписи (опционально):</label>
+                                        <input type="file" id="cmsFileInput" class="form-control cms-file-input">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="cmsDataInput" class="form-label">Данные для подписи:</label>
+                                        <textarea id="cmsDataInput" class="form-control" rows="5" placeholder="Введите данные для подписи..."></textarea>
+                                    </div>
+                                    <div class="mb-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="cmsDetachedSignature">
+                                            <label class="form-check-label" for="cmsDetachedSignature">
+                                                Отсоединенная подпись
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <button id="cmsSignBtn" class="btn btn-success" disabled>
+                                        Подписать CMS
+                                    </button>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="cmsSignatureOutput" class="form-label">Результат подписи:</label>
+                                        <textarea id="cmsSignatureOutput" class="form-control" rows="8" readonly></textarea>
+                                    </div>
+                                    <button id="copyCmsSignature" class="btn btn-outline-secondary btn-sm">
+                                        Копировать
+                                    </button>
+                                    <button id="saveCmsSignature"  class="btn btn-outline-primary btn-sm">
+                                        Сохранить
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- XML Signing Tab -->
+                <div class="tab-pane" id="xml-sign" role="tabpanel">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">XML Подписание</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="xmlDataInput" class="form-label">XML документ:</label>
+                                        <textarea id="xmlDataInput" class="form-control" rows="8" placeholder="Введите XML документ...">&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;note&gt;&lt;message&gt; Данные для подписи &lt;/message&gt;&lt;/note&gt;</textarea>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="xmlElementId" class="form-label">ID элемента для подписи (опционально):</label>
+                                        <input type="text" id="xmlElementId" class="form-control" placeholder="Например: document-id">
+                                    </div>
+                                    <button id="xmlSignBtn" class="btn btn-success" disabled>
+                                        Подписать XML
+                                    </button>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="xmlSignatureOutput" class="form-label">Подписанный XML:</label>
+                                        <textarea id="xmlSignatureOutput" class="form-control" rows="10" readonly></textarea>
+                                    </div>
+                                    <button id="copyXmlSignature" class="btn btn-outline-secondary btn-sm" disabled>
+                                        Копировать
+                                    </button>
+                                    <button id="saveXmlSignature" class="btn btn-outline-primary btn-sm" disabled>
+                                        Сохранить
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- Verification Tab -->
+                <div class="tab-pane" id="verify" role="tabpanel">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Верификация подписи</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Тип подписи:</label>
+                                        <div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="verifyType" id="verifyCms" value="cms" checked>
+                                                <label class="form-check-label" for="verifyCms">CMS</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="verifyType" id="verifyXml" value="xml">
+                                                <label class="form-check-label" for="verifyXml">XML</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="verifySignatureInput" class="form-label">Подпись для верификации:</label>
+                                        <textarea id="verifySignatureInput" class="form-control" rows="6" placeholder="Вставьте подпись для верификации..."></textarea>
+                                    </div>
+                                    <div class="mb-3" id="verifyOriginalDataDiv">
+                                        <label for="verifyOriginalData" class="form-label">Оригинальные данные (для отсоединенной подписи):</label>
+                                        <textarea id="verifyOriginalData" class="form-control" rows="3" placeholder="Вставьте оригинальные данные..."></textarea>
+                                    </div>
+                                    <button id="verifyBtn" class="btn btn-warning">
+                                        Верифицировать
+                                    </button>
+                                </div>
+                            
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Результат верификации:</label>
+                                        <div id="verificationResult" class="verification-result"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-              <!-- Verification Document Tab -->
-              <div class="tab-pane" id="verify-doc" role="tabpanel">
-                  <div class="card">
-                      <div class="card-header">
-                          <h5 class="mb-0">Проверка документа</h5>
-                      </div>
-                      <div class="card-body">
-                          <div class="row">
-                              <div class="col-md-6">
-                                  <div class="mb-3">
-                                      <label for="verifySignatureDocFile" class="form-label">Файл подписи документа:</label>
-                                      <input type="file" id="verifySignatureDocFile" class="form-control cms-file-input" accept=".cms,.p7s,.sig">
-                                      <small class="form-text text-muted">Поддерживаемые форматы: .cms, .p7s, .sig</small>
-                                  </div>
-                                  <div class="mb-3">
-                                      <label for="verifyDocInput" class="form-label">Документ для проверки:</label>
-                                      <textarea id="verifyDocInput" class="form-control" rows="6" placeholder="Вставьте содержимое документа для проверки..."></textarea>
-                                  </div>
-                                  <button id="verifyDocBtn" class="btn btn-warning">
-                                      <i class="fas fa-shield-alt me-2"></i>Проверить документ
-                                  </button>
-                              </div>
-                              <div class="col-md-6">
-                                  <div class="mb-3">
-                                      <label class="form-label">Информация о файле подписи:</label>
-                                      <div id="extractedFile" class="certificate-info"></div>
-                                  </div>
-                                  <div class="col-md-6">
-                                      <div class="mb-3">
-                                          <label class="form-label">Base64:</label>
-                                          <textarea id="verifySignatureBase64" class="form-control" rows="6" placeholder="Вставьте Base64 для верификации..."></textarea>
-                                      </div>
-                                  </div>
-                                  <div class="mb-3">
-                                      <label class="form-label">
-                                          Результат проверки документа:
-                                      </label>
-                                      <div id="verificationDocResult" class="verification-result"></div>
-                                  </div>
-                              </div>
-                          </div>
-                      </div>
-                  </div>
-              </div>
+                <!-- Verification Document Tab -->
+                <div class="tab-pane" id="verify-doc" role="tabpanel">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Проверка документа</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="verifySignatureDocFile" class="form-label">Файл подписи документа:</label>
+                                        <input type="file" id="verifySignatureDocFile" class="form-control cms-file-input" accept=".cms,.p7s,.sig">
+                                        <small class="form-text text-muted">Поддерживаемые форматы: .cms, .p7s, .sig</small>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="verifyDocInput" class="form-label">Документ для проверки:</label>
+                                        <textarea id="verifyDocInput" class="form-control" rows="6" placeholder="Вставьте содержимое документа для проверки..."></textarea>
+                                    </div>
+                                    <button id="verifyDocBtn" class="btn btn-warning">
+                                        <i class="fas fa-shield-alt me-2"></i>Проверить документ
+                                    </button>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Информация о файле подписи:</label>
+                                        <div id="extractedFile" class="certificate-info"></div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Base64:</label>
+                                            <textarea id="verifySignatureBase64" class="form-control" rows="6" placeholder="Вставьте Base64 для верификации..."></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">
+                                            Результат проверки документа:
+                                        </label>
+                                        <div id="verificationDocResult" class="verification-result"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
           </div>
       </div>
   </div>
